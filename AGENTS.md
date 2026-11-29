@@ -57,10 +57,11 @@ The owner authorized preparation of `next`-driven `MAJOR.MINOR.PATCH-test.N`
 autotagging and prerelease bundles, initially targeting `0.24.0`, with embedded
 package versions preserved. Explicitly opted-in callers may publish test bundles
 from their qualified main artifacts. This scoped test-channel authorization does
-not authorize stable promotion, other version lines, historical tag/release
-mutation, or changes to package versions. Stable promotion requires the owner's
-explicit selection of the exact gold test candidate and destination. Do not infer
-that selection from a merge or successful test run.
+not authorize other version lines, historical tag/release mutation, or changes
+to package versions. Stable promotion is either the automatic weekly job, which
+selects the latest TEST-passed, hand-tagged version within the current minor, or
+a person's choice of a tested tag. Do not infer a promotion from a merge or
+successful test run alone.
 
 This authorization applies only to CI. Agents must not start or repeat
 these jobs by hand on shared hosts.
