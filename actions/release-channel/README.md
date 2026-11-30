@@ -32,8 +32,7 @@ version-source redirection is refused. The baseline must be an actual immutable,
 non-draft/non-prerelease stable release with a matching tag source and published
 asset digests. Package candidates must identify actual tested bytes; container
 candidates require matching tested image provenance. Successful-looking caller
-jobs cannot replace these checks. Bundled policy is compared in CI with its exact
-reviewed upstream source.
+jobs cannot replace these checks. CI exercises the checked-in policy through the publisher and preparation contracts.
 
 A missing accepted stable baseline remains closed. First stable bootstrap and
 coordinated release readiness are separate explicit release work; a test snapshot
