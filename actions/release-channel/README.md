@@ -32,8 +32,7 @@ version-source redirection is refused. The baseline must be an actual immutable,
 non-draft/non-prerelease stable release with a matching tag source and published
 asset digests. Package candidates must identify actual tested bytes; container
 candidates require matching tested image provenance. Successful-looking caller
-jobs cannot replace these checks. Bundled policy is compared in CI with its exact
-reviewed upstream source.
+jobs cannot replace these checks. CI exercises the checked-in policy through the publisher and preparation contracts.
 
 A missing accepted stable baseline remains closed. First stable bootstrap and
 coordinated release readiness are separate explicit release work; a test snapshot
@@ -111,7 +110,7 @@ those runtime checks. No registry is contacted by the unit/contract suite.
 ### First-build preparation
 
 `python prepare.py --candidate PATH/release.json --provenance PATH/preparation.json
---source-root CHECKOUT` uses Spanopticon's vendored preparation contract. Install
+--source-root CHECKOUT` uses the in-tree preparation contract. Install
 `packaging==25.0` for this optional preparation command. Existing publisher
 callers and production admission are unchanged. The output cannot authorize
 publication, claim a stable baseline, or replace the owner's fresh build and
@@ -119,7 +118,8 @@ consumer qualification. Supply `--baseline-root` and `--repository` for a prior
 stable comparison; a source checkout containing an accepted record cannot omit
 that comparison. Test-only records fail stable verification.
 
-`stable_policy/preparation-vectors.json` is copied byte-for-byte from Spanopticon.
+This repository owns the checked-in policy and its preparation vectors.
+`stable_policy/SOURCE.json` records their original provenance.
 The source manifest and verifier bind all preparation modules and vectors to the
 reviewed source revision. CI checks the copy against that source and exercises
 the same accepted/refused cases with a mocked registry. The scheduled-only
