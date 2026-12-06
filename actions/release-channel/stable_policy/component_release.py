@@ -75,7 +75,7 @@ def admit_initial(current, repository, line, requested_version=None, *, fetch=No
     config, versions = configuration(current, repository, line)
     require(not (Path(current) / 'releases/accepted').exists(),
             'Initial admission cannot replace an accepted record')
-    bundle, _ = load_bundle(contract_path(Path(current).resolve(), 'releases/candidate/release.json'))
+    bundle = load_bundle(contract_path(Path(current).resolve(), 'releases/candidate/release.json'))
     require(bundle['line'] == line, 'Candidate is outside the synchronized release line')
     require(set(bundle['components']) == {config['component']}, 'Owner candidate must contain exactly its component')
     component = bundle['components'][config['component']]

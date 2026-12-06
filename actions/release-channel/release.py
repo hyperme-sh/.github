@@ -17,7 +17,7 @@ import zipfile
 import service_channels
 
 from stable_policy import component_release
-from stable_policy.policy import json_document, same_json
+from stable_policy.policy import json_document, load_bundle, same_json
 
 ARTIFACT = 'tested-dist'
 MANIFEST = 'release-manifest.json'
@@ -320,20 +320,12 @@ def independent_admission(repo, revision, tag, files, *, baseline_revision=None,
         for relative in versions:
             fetch(candidate, revision, relative)
         def bundle(destination, ref, folder):
-            document = json_document(fetch(destination, ref, folder+'/release.json'))
+            document = load_bundle(fetch(destination, ref, folder+'/release.json'))
             require(document.get('stable_release') is not False
                     and document.get('purpose') in {None, 'stable-release'},
                     'Test qualification cannot be used as stable release metadata')
             components = document.get('components')
             require(isinstance(components, dict) and len(components) == 1, 'Expected one owning component')
-            for component in components.values():
-                contract = component.get('contract')
-                require(isinstance(contract, str), 'Release contract path required')
-                relative = PurePosixPath(contract)
-                require(not relative.is_absolute() and '..' not in relative.parts
-                        and '.git' not in relative.parts and len(contract) <= 512,
-                        'Unsafe contract metadata path')
-                fetch(destination, ref, folder+'/'+contract)
             return document
         declared = bundle(candidate, revision, 'releases/candidate')
         if initial:
@@ -349,11 +341,6 @@ def independent_admission(repo, revision, tag, files, *, baseline_revision=None,
                     'Stable source revision must be immutable')
             published = bundle(root/'published', stable_source, 'releases/candidate')
             require(same_json(accepted, published), 'Accepted declaration differs from the immutable stable source')
-            for component in accepted['components'].values():
-                relative = component['contract']
-                require((baseline/'releases/accepted'/relative).read_bytes()
-                        == (root/'published/releases/candidate'/relative).read_bytes(),
-                        'Accepted API contract differs from the immutable stable source')
             accepted_version = component_release.admit(candidate, baseline, repo, policy['line'], tag)
         artifact = declared['components'][policy['component']]['artifact']
         if artifact['kind'] == 'package':

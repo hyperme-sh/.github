@@ -27,12 +27,14 @@ closed. Repository/organization retention may shorten the requested 90 days.
 For a component with release policy, the exact tag's automated compatibility run
 must succeed. The publisher also independently re-runs its pinned, bundled policy
 on data read from GitHub: the current main's stable accepted record and policy,
-and the tagged candidate's metadata, version sources and contracts. Candidate
+and the tagged candidate's version sources and artifact metadata. Candidate
 version-source redirection is refused. The baseline must be an actual immutable,
 non-draft/non-prerelease stable release with a matching tag source and published
 asset digests. Package candidates must identify actual tested bytes; container
-candidates require matching tested image provenance. Successful-looking caller
-jobs cannot replace these checks. CI exercises the checked-in policy through the publisher and preparation contracts.
+candidates require matching tested image provenance. The version tag identifies
+the release, and the whole wheel or image digest verifies the artifact.
+Component CI checks compatibility with consumers. CI exercises the publisher
+and preparation policy independently.
 
 A missing accepted stable baseline remains closed. First stable bootstrap and
 coordinated release readiness are separate explicit release work; a test snapshot
@@ -119,10 +121,5 @@ stable comparison; a source checkout containing an accepted record cannot omit
 that comparison. Test-only records fail stable verification.
 
 This repository owns the checked-in policy and its preparation vectors.
-`stable_policy/SOURCE.json` records their original provenance.
-The source manifest and verifier bind all preparation modules and vectors to the
-reviewed source revision. CI checks the copy against that source and exercises
-the same accepted/refused cases with a mocked registry. The scheduled-only
-`qualify_preparation.py` additionally compares the bundled path against current
-Spanopticon source. Infra #922 owns the combined registration; this addresses #19
-and depends on Spanopticon #71 / PR #73. No artifact is published by either path.
+`stable_policy/SOURCE.json` records their original provenance. CI tests the local
+policy and exercises the preparation cases with a mocked registry.

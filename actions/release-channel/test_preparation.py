@@ -1,36 +1,33 @@
-import hashlib
 import json
 from pathlib import Path
 import tempfile
 import unittest
-from unittest.mock import patch
 from stable_policy import policy
 from stable_policy.preparation_contract import exercise
 
 
 class PreparationVectorsTest(unittest.TestCase):
-    def test_release_contract_is_read_once_for_digest_and_parsing(self):
+    def test_container_version_tag_and_digest_preserve_artifact_identity(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            (root / 'contracts').mkdir()
-            raw = b'{"schema_version": 1}'
-            (root / 'contracts' / 'api.json').write_bytes(raw)
-            digest = hashlib.sha256(raw).hexdigest()
-            manifest = root / 'release.json'
-            manifest.write_text(json.dumps({
-                'schema_version': 1,
-                'line': '1.4',
-                'components': {'api': {
-                    'version': '1.4.0',
-                    'contract': 'contracts/api.json',
-                    'contract_sha256': digest,
-                    'artifact': {'kind': 'package', 'sha256': digest, 'uri': 'urn:sha256:' + digest},
-                }},
-            }))
-            with patch.object(policy, '_read_regular', wraps=policy._read_regular) as read:
-                _, contracts = policy.load_bundle(manifest)
-            self.assertEqual(contracts, {'api': {'schema_version': 1}})
-            self.assertEqual([call.args for call in read.call_args_list], [(manifest.resolve(),), ('api.json',)])
+            accepted, candidate = root / 'accepted.json', root / 'candidate.json'
+            digest = 'a' * 64
+            image = 'registry.example.org:5000/team/api'
+
+            def write_bundle(path, uri, sha256):
+                path.write_text(json.dumps({'schema_version': 1, 'line': '1.4', 'components': {
+                    'api': {'version': '1.4.0', 'artifact': {'kind': 'container', 'uri': uri, 'sha256': sha256}},
+                }}))
+
+            write_bundle(accepted, f'{image}@sha256:{digest}', digest)
+            write_bundle(candidate, f'{image}:v1.4.0', digest)
+            self.assertEqual(policy.validate(accepted, candidate)['components']['api']['artifact']['sha256'], digest)
+            write_bundle(candidate, f'{image}:v1.4.0', 'b' * 64)
+            with self.assertRaisesRegex(policy.PolicyError, 'immutable'):
+                policy.validate(accepted, candidate)
+            write_bundle(candidate, f'{image}:v1.4.1', digest)
+            with self.assertRaisesRegex(policy.PolicyError, 'Container tag'):
+                policy.validate(accepted, candidate)
 
 
 def make_vector_test(vector):
