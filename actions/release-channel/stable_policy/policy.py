@@ -1,7 +1,6 @@
 """Conservative, offline validation of coordinated release bundles."""
 from __future__ import annotations
 
-from contextlib import ExitStack
 import hashlib
 import json
 import os
@@ -67,13 +66,15 @@ def contract_path(root, value):
 def _read_contract(root, value):
     relative = contract_path(root, value).relative_to(root)
     flags = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW
-    with ExitStack() as stack:
-        directory = os.open(root, flags)
-        stack.callback(os.close, directory)
+    directory = os.open(root, flags)
+    try:
         for name in relative.parts[:-1]:
-            directory = os.open(name, flags, dir_fd=directory)
-            stack.callback(os.close, directory)
+            child = os.open(name, flags, dir_fd=directory)
+            parent, directory = directory, child
+            os.close(parent)
         return _read_regular(relative.name, dir_fd=directory)
+    finally:
+        os.close(directory)
 
 
 def load_bundle(manifest):
