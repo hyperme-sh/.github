@@ -90,7 +90,7 @@ def verify_accepted_record(root, repository, *, required=False, fetch=None, fetc
         return None
     require(manifest.is_file() and provenance_path.is_file(), "Accepted stable release requires manifest and provenance")
     require(manifest.resolve().is_relative_to(root) and provenance_path.resolve().is_relative_to(root), "Accepted record escapes checkout")
-    bundle, _ = load_bundle(manifest)
+    bundle = load_bundle(manifest)
     name = repository.split("/")[1]
     require(set(bundle["components"]) == {name}, "Accepted record must contain its owning component")
     component = bundle["components"][name]
