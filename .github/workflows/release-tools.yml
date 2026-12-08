@@ -12,7 +12,8 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           python-version: '3.12'
-      - run: python3 -m pip install packaging==25.0
+      - run: >-
+          python3 -m pip install --only-binary=:all: packaging==25.0
       - run: python3 -m unittest discover -s actions/release-channel -p 'test_*.py' -v
 
   debian-python:
@@ -34,4 +35,4 @@ jobs:
         shell: bash
         working-directory: ${{ runner.temp }}
         run: |
-          uv run --no-project --no-config --managed-python --python 3.12 --with packaging==25.0 python -m unittest discover -s "$GITHUB_WORKSPACE/actions/release-channel" -p 'test_*.py' -v
+          uv run --no-build --no-project --no-config --managed-python --python 3.12 --with packaging==25.0 python -m unittest discover -s "$GITHUB_WORKSPACE/actions/release-channel" -p 'test_*.py' -v
