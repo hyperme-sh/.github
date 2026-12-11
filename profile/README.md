@@ -23,7 +23,7 @@ Private product documentation stays in `hypermesh-docs`. Public operator documen
 
 ### Product clients and host
 
-- **[hypermesh-host](https://github.com/hyperme-sh/hypermesh-host)** — Host installer and agent for certified machines (Jetson AGX Orin and Orin NX, Apple silicon Mac mini, and AMD Strix Halo with ROCm): enrollment, heartbeats, WireGuard, and the inference jobs the control plane assigns.
+- **[hypermesh-host](https://github.com/hyperme-sh/hypermesh-host)** — Host installer and agent for Jetson AGX Orin and Orin NX, Apple silicon Mac mini, and AMD Strix Halo with ROCm: enrollment, heartbeats, WireGuard, and the inference jobs the control plane assigns.
 - **[hypermesh-cli](https://github.com/hyperme-sh/hypermesh-cli)** — Thin CLI (`hypermesh` and `hm`) to browse the catalog, check out a lease, chat on the router, and manage local MCP config.
 - **[hypermesh-visor](https://github.com/hyperme-sh/hypermesh-visor)** — Linux desktop daemon for a live session: view, watch, listen, mouse, and type.
 - **[hypermesh-vscode](https://github.com/hyperme-sh/hypermesh-vscode)** — VS Code extension that sends one short completion to a configured Hypermesh chat host.
