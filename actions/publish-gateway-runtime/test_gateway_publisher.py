@@ -7,7 +7,7 @@ import unittest
 
 class GatewayPublisherIdentityTest(unittest.TestCase):
     def test_only_the_original_gateway_repository_can_publish_from_main(self):
-        action = Path(__file__).resolve().parents[1] / 'publish-gateway-runtime/action.yml'
+        action = Path(__file__).resolve().parent / 'action.yml'
         first_step = action.read_text().split('    - name: Require the trusted gateway main push\n', 1)[1]
         guard = dedent(first_step.split('      run: |\n', 1)[1].split('\n    - ', 1)[0])
         valid = {
