@@ -17,7 +17,7 @@ Open-source repositories for Hypermesh clients, hosts, and the control plane tha
 
 Company: [Fyber Labs](https://fyberlabs.com).
 
-Private product documentation stays in `hypermesh-docs`. Public operator documentation, plane templates, and deployment configuration live in [spanopticon](https://github.com/hyperme-sh/spanopticon).
+Public design and planning live in [hyperme-sh/docs](https://github.com/hyperme-sh/docs). Private competitive analysis and research live in [hyperme-sh/research](https://github.com/hyperme-sh/research). Public operator documentation, plane templates, and deployment configuration live in [spanopticon](https://github.com/hyperme-sh/spanopticon).
 
 ## Public repositories
 
