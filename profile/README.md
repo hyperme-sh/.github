@@ -1,21 +1,19 @@
 # hyperme.sh
 
-**Hypermesh** — lease AI compute on certified hosts.
+Hypermesh lets you rent computing power for AI on certified hardware. Hosts can share their available hardware and get paid for the capacity they provide.
 
-Renters run Full Model and timed leases against hardware hosts that pass certification. Hosts get paid for capacity they put on the network. Agents and people use the same product nouns.
+- Visit [hyperme.sh](https://hyperme.sh) to browse AI compute.
+- Explore [Hypermesh open source](https://hyperme.sh/open-source) for an introduction to each public project.
 
 ## Product
 
-- **Site:** [hyperme.sh](https://hyperme.sh)
 - **Full Model** and **time leases** — live
 - **Your Model** — coming soon
 - **Visor** uses Hypermesh models at release
 
 ## This organization
 
-Open-source repositories for Hypermesh clients, hosts, and the control plane that places leases on certified hosts.
-
-Company: [Fyber Labs](https://fyberlabs.com).
+Open-source repositories for Hypermesh clients, hosts, and the services that place leases on certified hosts.
 
 Public design and planning live in [hyperme-sh/docs](https://github.com/hyperme-sh/docs). Public operator documentation, plane templates, and deployment configuration live in [spanopticon](https://github.com/hyperme-sh/spanopticon).
 
@@ -23,12 +21,12 @@ Public design and planning live in [hyperme-sh/docs](https://github.com/hyperme-
 
 ### Product clients and host
 
-- **[hypermesh-host](https://github.com/hyperme-sh/hypermesh-host)** — Host installer and agent for Jetson AGX Orin and Orin NX, Apple silicon Mac mini, and AMD Strix Halo with ROCm: enrollment, heartbeats, WireGuard, and the inference jobs the control plane assigns.
+- **[hypermesh-host](https://github.com/hyperme-sh/hypermesh-host)** — Host installer and agent for Jetson AGX Orin and Orin NX, Apple silicon Mac mini, and AMD Strix Halo with ROCm: enrollment, heartbeats, WireGuard, and the inference jobs assigned to the host.
 - **[hypermesh-cli](https://github.com/hyperme-sh/hypermesh-cli)** — Thin CLI (`hypermesh` and `hm`) to browse the catalog, check out a lease, chat on the router, and manage local MCP config.
 - **[hypermesh-visor](https://github.com/hyperme-sh/hypermesh-visor)** — Linux desktop daemon for a live session: view, watch, listen, mouse, and type.
 - **[hypermesh-vscode](https://github.com/hyperme-sh/hypermesh-vscode)** — VS Code extension that sends one short completion to a configured Hypermesh chat host.
 - **[hypermesh-conductor](https://github.com/hyperme-sh/conductor)** — Local OpenAI- and Anthropic-compatible proxy. It classifies each request, checks it with AIuditor, and routes it to a cheap or local model or a frontier model, with a prompt-free metrics journal. Budgets, durable runs and bounded subagents are planned.
-- **[hypermesh-bench](https://github.com/hyperme-sh/hypermesh-bench)** — Model and harness soak for host certification: recipes, scorecards, and an AGX Orin batch runner that hosts pull and run.
+- **[hypermesh-bench](https://github.com/hyperme-sh/hypermesh-bench)** — Model and software benchmarks for host certification: procedures, results, and an AGX Orin batch runner that hosts pull and run.
 
 ### Hypermesh plane
 
@@ -36,7 +34,7 @@ Public design and planning live in [hyperme-sh/docs](https://github.com/hyperme-
 - **[hypermesh-ticket](https://github.com/hyperme-sh/hypermesh-ticket)** — Lease-ticket signing and verification (`hm1` wire format) used by the gateway.
 - **[hypermesh-pricing](https://github.com/hyperme-sh/pricing)** — Stateless pricing engine: clearing rules (floor, base price, order book, day-ahead) and an internal HTTP service. Shipped tuning values are simulated defaults.
 
-### Control-plane libraries and services
+### Supporting libraries and services
 
 - **[controlplane-api](https://github.com/hyperme-sh/controlplane-api)** — Shared settings, logging, HTTP scaffolding, health and version endpoints, permissions, and operator plugin registration.
 - **[controlplane-core](https://github.com/hyperme-sh/controlplane-core)** — Shared API compatibility layer that aliases the installed API, identity, and tenancy packages.
@@ -49,7 +47,7 @@ Public design and planning live in [hyperme-sh/docs](https://github.com/hyperme-
 - **[controlplane-sdk](https://github.com/hyperme-sh/controlplane-sdk)** — Generated REST clients, protocol snapshots, and auth examples. The installable wheel is the Python client.
 - **[controlplane-proto](https://github.com/hyperme-sh/controlplane-proto)** — Python package for the `spanopticon.v1` ContractEcho protocol buffers.
 - **[controlplane-keycloak](https://github.com/hyperme-sh/controlplane-keycloak)** — Keycloak realm configuration and reconciliation helpers for control-plane clients and identity brokers.
-- **[controlplane-tests](https://github.com/hyperme-sh/controlplane-tests)** — Test helpers for PostgreSQL migration templates, database URL conversion, and schema comparison (`spanopticon-tests`).
+- **[Database helpers](https://github.com/hyperme-sh/controlplane-tests)**: Tools for PostgreSQL migration templates, database URL conversion, and schema comparison.
 - **[auth-service](https://github.com/hyperme-sh/auth-service)** — Authentication HTTP service and reusable auth dependency interfaces.
 - **[user-service](https://github.com/hyperme-sh/user-service)** — User and operator-account service, plus a read-only operator-ban contract.
 - **[acl-service](https://github.com/hyperme-sh/acl-service)** — Tenant authorization: Casbin policies and SociACL witness and keyring interfaces.
@@ -62,3 +60,9 @@ Public design and planning live in [hyperme-sh/docs](https://github.com/hyperme-
 ### Organization profile
 
 - **[.github](https://github.com/hyperme-sh/.github)** — This organization profile.
+
+## Related sites
+
+- [Fyber Labs](https://fyberlabs.com)
+- [s3r.ch](https://s3r.ch)
+- [Brewnix](https://brewnix.com)
